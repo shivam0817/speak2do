@@ -13,3 +13,15 @@ Voice recognition depends on browser support and permission. Your browser may se
 
 ## Storage schema
 The localStorage key `tasks-v1` holds a JSON array of objects with a numeric id, string title (1–160 characters) and boolean done flag. Clearing site data removes the list. Tests cover commands, not microphone hardware.
+
+## Project flow
+
+```mermaid
+flowchart TD
+  A[Spoken command] --> B[Browser speech recognition]
+  B --> C[Review command]
+  D[Typed command] --> C
+  C --> E[Validate and apply task change]
+  E --> F[(Browser local storage)]
+  F --> G[Searchable task list]
+```
